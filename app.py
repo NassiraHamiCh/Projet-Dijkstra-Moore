@@ -154,15 +154,38 @@ def dijkstra_moore(sommets, aretes, s):
       break
 
     # c - Mise à jour des distances et des prédécesseurs
-
-
+    for voisin, longueur in adj[j]:
+       if voisin in Ybar:
+            if D[j] + longueur < D[voisin]:
+                D[voisin] = D[j] + longueur
+                pred[voisin] = j
+  return D, pred
 # Fonction de reconstruction du chemin optimal
 def reconstruire_chemin(pred, depart, arrivee):
-        return
+    chemin = []
+    sommet = arrivee
+    while sommet is not None:
+        chemin.append(sommet)
+        sommet = pred[sommet]
+    chemin.reverse()
+    if chemin[0] == depart:
+        return chemin
+    else:
+        return []
 
 # Fonction d'affichage du graphe
 def afficher_graphe(sommets, aretes):
-    return
+    G = nx.DiGraph()
+    G.add_nodes_from(sommets)
+    G.add_weighted_edges_from(aretes)
+    pos = nx.spring_layout(G)
+    plt.figure(figsize=(8, 6))
+    nx.draw(G, pos, with_labels=True, node_color='lightblue', node_size=2000, font_size=12, font_weight='bold', arrows=True)
+    edge_labels = nx.get_edge_attributes(G, 'weight')
+    nx.draw_networkx_edge_labels(G, pos, edge_labels=edge_labels)
+    plt.title("Représentation du graphe")
+    plt.axis('off')
+    plt.show()
 
 #fct pour charger les images 
 def get_base64_image(image_path):
